@@ -7,6 +7,7 @@ class SidebarInjector {
   constructor() {
     this.root = null;
     this.sidebar = null;
+    this._openingFolderId = null;
   }
 
   // 初回注入（サイドバーが準備できたときに呼ばれる）
@@ -128,15 +129,19 @@ class SidebarInjector {
     // 折りたたみトグル
     toggleBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
+      this._openingFolderId = folder.collapsed ? folder.id : null;
       await Storage.toggleFolder(folder.id);
       await this.render();
+      this._openingFolderId = null;
     });
 
     // ヘッダークリックでも折りたたみ
     header.addEventListener('click', async (e) => {
       if (e.target === menuBtn) return;
+      this._openingFolderId = folder.collapsed ? folder.id : null;
       await Storage.toggleFolder(folder.id);
       await this.render();
+      this._openingFolderId = null;
     });
 
     // フォルダメニュー（名前変更・削除）
@@ -150,7 +155,7 @@ class SidebarInjector {
     // コンテンツ（折りたたまれていない場合）
     if (!folder.collapsed) {
       const content = document.createElement('div');
-      content.className = 'cfm-folder-content';
+      content.className = 'cfm-folder-content' + (this._openingFolderId === folder.id ? ' cfm-folder-content--opening' : '');
 
       const conversations = allConversations.filter(c => assignedConvIds.includes(c.id));
       if (conversations.length === 0) {

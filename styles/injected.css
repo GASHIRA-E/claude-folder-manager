@@ -93,6 +93,22 @@
   padding-left: 16px;
 }
 
+.cfm-folder-content--opening {
+  animation: cfm-slide-down 0.18s ease;
+  overflow: hidden;
+}
+
+@keyframes cfm-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* 会話アイテム */
 .cfm-conv-item {
   border-radius: 6px;
