@@ -1,0 +1,222 @@
+/* src/popup/popup.css */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #ffffff;
+  min-width: 280px;
+  max-width: 360px;
+}
+
+.popup-container {
+  padding: 12px;
+}
+
+header h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* フォルダリスト */
+#folder-list {
+  margin-bottom: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+}
+
+.folder-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.folder-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.folder-name {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-count {
+  font-size: 12px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.folder-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 0.5;
+  transition: opacity 0.1s;
+}
+
+.action-btn:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.action-btn-danger:hover {
+  background: rgba(211, 47, 47, 0.1);
+}
+
+.empty-note {
+  font-size: 13px;
+  color: #999;
+  padding: 8px;
+  text-align: center;
+}
+
+/* フォルダ追加ボタン */
+#add-folder-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 1px dashed #ccc;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+#add-folder-btn:hover {
+  border-color: #999;
+  color: #333;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #eee;
+  margin: 0 0 12px 0;
+}
+
+/* データ管理セクション */
+.data-section h2 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+.button-row {
+  display: flex;
+  gap: 8px;
+}
+
+.button-row button {
+  flex: 1;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f8f8f8;
+  color: #333;
+  transition: background 0.1s;
+}
+
+.button-row button:hover {
+  background: #eee;
+}
+
+/* ステータスメッセージ */
+.status-message {
+  margin-top: 8px;
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.status-success {
+  color: #2e7d32;
+}
+
+.status-error {
+  color: #c62828;
+}
+
+/* ダークモード */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #1e1e1e;
+    color: #e0e0e0;
+  }
+
+  .folder-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .folder-count {
+    color: #999;
+  }
+
+  .action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  #add-folder-btn {
+    border-color: #444;
+    color: #aaa;
+  }
+
+  #add-folder-btn:hover {
+    border-color: #666;
+    color: #ddd;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  hr {
+    border-top-color: #333;
+  }
+
+  .data-section h2 {
+    color: #aaa;
+  }
+
+  .button-row button {
+    background: #2a2a2a;
+    border-color: #444;
+    color: #ddd;
+  }
+
+  .button-row button:hover {
+    background: #333;
+  }
+}

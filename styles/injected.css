@@ -1,0 +1,273 @@
+/* styles/injected.css
+   Claude.aiのサイドバーに注入されるスタイル。
+   Claude.aiのCSSカスタムプロパティを利用してテーマに追従する。 */
+
+#claude-folder-manager-root {
+  padding: 8px 0;
+}
+
+/* フォルダセクション */
+.cfm-folder {
+  margin-bottom: 2px;
+}
+
+.cfm-folder-header {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  gap: 4px;
+  color: var(--text-primary, #1a1a1a);
+}
+
+.cfm-folder-header:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+/* 折りたたみトグルボタン */
+.cfm-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 28px;
+  color: inherit;
+  opacity: 0.6;
+  width: 32px;
+  flex-shrink: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-3px);
+}
+
+.cfm-toggle-btn:hover {
+  opacity: 1;
+}
+
+/* フォルダ名 */
+.cfm-folder-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 会話数バッジ */
+.cfm-folder-count {
+  font-size: 11px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* ⋯ メニューボタン（ホバーで表示） */
+.cfm-folder-menu-btn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0;
+  border-radius: 4px;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: opacity 0.1s;
+}
+
+.cfm-folder-header:hover .cfm-folder-menu-btn {
+  opacity: 0.6;
+}
+
+.cfm-folder-menu-btn:hover {
+  opacity: 1 !important;
+  background: var(--bg-hover, rgba(0, 0, 0, 0.1));
+}
+
+/* フォルダのコンテンツ（会話リスト） */
+.cfm-folder-content {
+  padding-left: 16px;
+}
+
+/* 会話アイテム */
+.cfm-conv-item {
+  border-radius: 6px;
+  margin: 1px 0;
+}
+
+.cfm-conv-item:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+/* アクティブな会話（現在表示中） */
+.cfm-conv-active {
+  background: var(--bg-selected, rgba(0, 0, 0, 0.08));
+}
+
+/* 会話リンク */
+.cfm-conv-link {
+  display: block;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空フォルダの注記 */
+.cfm-empty-note {
+  font-size: 12px;
+  opacity: 0.4;
+  padding: 4px 8px;
+  margin: 0;
+}
+
+/* フォルダ追加ボタン */
+.cfm-add-folder-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  font-size: 13px;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.cfm-add-folder-btn:hover {
+  opacity: 0.8;
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+/* 未分類セクションの区別 */
+.cfm-unclassified .cfm-folder-name {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* ========================================
+   インラインメニュー（フォルダの ⋯ クリック時）
+   ======================================== */
+
+#claude-folder-context-menu {
+  position: absolute;
+  z-index: 9999;
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  min-width: 140px;
+}
+
+.cfm-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 5px;
+  color: var(--text-primary, #1a1a1a);
+  white-space: nowrap;
+}
+
+.cfm-menu-item:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+}
+
+.cfm-menu-item-danger {
+  color: #d32f2f;
+}
+
+.cfm-menu-item-danger:hover {
+  background: rgba(211, 47, 47, 0.08);
+}
+
+/* ========================================
+   ダークモード対応
+   ======================================== */
+
+/* ブラウザのダークモード設定に基づく */
+@media (prefers-color-scheme: dark) {
+  .cfm-folder-header {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .cfm-folder-header:hover {
+    background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+  }
+
+  .cfm-conv-item:hover {
+    background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+  }
+
+  .cfm-conv-active {
+    background: var(--bg-selected, rgba(255, 255, 255, 0.1));
+  }
+
+  .cfm-folder-menu-btn:hover {
+    background: var(--bg-hover, rgba(255, 255, 255, 0.1));
+  }
+
+  .cfm-add-folder-btn:hover {
+    background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+  }
+
+  #claude-folder-context-menu {
+    background: var(--bg-primary, #2a2a2a);
+    border-color: var(--border-color, #444444);
+  }
+
+  .cfm-menu-item {
+    color: var(--text-primary, #e0e0e0);
+  }
+
+  .cfm-menu-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Claude.aiがbody要素にdarkクラスを付与する場合の対応 */
+body.dark #claude-folder-context-menu,
+[data-theme="dark"] #claude-folder-context-menu {
+  background: #2a2a2a;
+  border-color: #444444;
+}
+
+body.dark .cfm-menu-item,
+[data-theme="dark"] .cfm-menu-item {
+  color: #e0e0e0;
+}
+
+body.dark .cfm-menu-item:hover,
+[data-theme="dark"] .cfm-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+body.dark .cfm-folder-header:hover,
+[data-theme="dark"] .cfm-folder-header:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .cfm-conv-item:hover,
+[data-theme="dark"] .cfm-conv-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .cfm-conv-active,
+[data-theme="dark"] .cfm-conv-active {
+  background: rgba(255, 255, 255, 0.1);
+}

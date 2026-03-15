@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Folder Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header>
+      <h1>📁 フォルダ管理</h1>
+    </header>
+
+    <section id="folder-list-section">
+      <div id="folder-list">
+        <!-- JSで動的生成 -->
+      </div>
+      <button id="add-folder-btn">＋ フォルダを追加</button>
+    </section>
+
+    <hr>
+
+    <section class="data-section">
+      <h2>データ管理</h2>
+      <div class="button-row">
+        <button id="export-btn">エクスポート</button>
+        <button id="import-btn">インポート</button>
+        <input type="file" id="import-file" accept=".json" style="display:none">
+      </div>
+      <p id="status-message" class="status-message"></p>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

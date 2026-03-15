@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Folder Manager",
+  "version": "1.0.0",
+  "description": "Claude.aiの会話をフォルダで管理する",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": [
+        "src/utils/constants.js",
+        "src/utils/helpers.js",
+        "src/storage/storage.js",
+        "src/content/dom-observer.js",
+        "src/content/context-menu.js",
+        "src/content/sidebar-injector.js",
+        "src/content/content.js"
+      ],
+      "css": ["styles/injected.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
